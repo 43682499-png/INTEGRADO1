@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIGAFF — Clínica de Fútbol "La Calle"</title>
+  <style>
+    :root {
+      --primary: #0f2c59;
+      --primary-2: #1c4e80;
+      --accent: #198754;
+      --whatsapp: #128c7e;
+      --warn: #b45309;
+      --danger: #b91c1c;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, Helvetica, sans-serif; }
+    body { background: var(--bg); color: var(--text); }
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #fff; padding: 14px 16px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    header h1 { font-size: 1.12rem; }
+    header p { font-size: 0.8rem; opacity: 0.9; margin-top: 2px; }
+    .badge-role {
+      background: rgba(255,255,255,0.16); padding: 6px 12px; border-radius: 999px;
+      font-size: 0.78rem; font-weight: bold;
+    }
+    .login-box {
+      max-width: 440px; margin: 28px auto; background: var(--card); padding: 22px;
+      border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 8px 24px rgba(15,44,89,0.08);
+    }
+    .login-box h2 { color: var(--primary); margin-bottom: 6px; font-size: 1.2rem; }
+    .login-box p { color: var(--muted); font-size: 0.88rem; margin-bottom: 14px; }
+    label { display: block; font-size: 0.85rem; font-weight: bold; margin-bottom: 6px; margin-top: 12px; }
+    select, input, textarea {
+      width: 100%; padding: 11px 12px; border: 1px solid #cbd5e1; border-radius: 8px;
+      font-size: 0.95rem; background: #fff;
+    }
+    button {
+      background: var(--primary); color: #fff; border: none; padding: 10px 14px;
+      border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 0.9rem;
+      min-height: 40px;
+    }
+    button:hover { background: var(--primary-2); }
+    button.secondary { background: #e2e8f0; color: var(--text); }
+    button.secondary:hover { background: #cbd5e1; }
+    button.success { background: var(--accent); }
+    button.wa { background: var(--whatsapp); }
+    button.danger { background: var(--danger); }
+    .app { display: none; max-width: 1240px; margin: 14px auto; padding: 0 12px 40px; }
+    .tabs {
+      display: flex; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
+      gap: 8px; margin-bottom: 16px; padding-bottom: 6px;
+    }
+    .tab-btn {
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      white-space: nowrap; flex-shrink: 0;
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .kpi {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px;
+    }
+    .kpi span { font-size: 0.78rem; color: var(--muted); display: block; }
+    .kpi strong { font-size: 1.4rem; color: var(--primary); margin-top: 6px; display: block; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 15px; margin-bottom: 14px;
+    }
+    .card h3 { color: var(--primary); margin-bottom: 10px; font-size: 1.02rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+    .lib-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 8px; }
+    .lib-item {
+      border: 1px solid var(--border); background: #f8fafc; border-radius: 10px; padding: 14px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    }
+    .lib-item h4 { color: var(--primary); font-size: 0.96rem; }
+    .lib-item p { font-size: 0.84rem; color: #334155; line-height: 1.4; }
+    video.player-box {
+      width: 100%; max-height: 220px; border-radius: 8px; background: #000;
+      display: block; margin-top: 6px;
+    }
+    .link-preview {
+      margin-top: 6px; padding: 10px; border-radius: 8px; background: #eef4fa;
+      font-size: 0.82rem; color: #1e3a5f; word-break: break-all;
+    }
+    .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.86rem; min-width: 640px; }
+    th, td { border-bottom: 1px solid var(--border); padding: 9px 8px; text-align: left; }
+    th { background: #f8fafc; color: var(--primary); }
+    .pill { padding: 3px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: bold; display: inline-block; }
+    .ok { background: #dcfce7; color: #166534; }
+    .pend { background: #fef3c7; color: #92400e; }
+    .venc { background: #fee2e2; color: #991b1b; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .report-box { border: 2px solid #94a3b8; border-radius: 10px; padding: 16px; background: #ffffff; margin-top: 12px; }
+    .action-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+
+    /* Estilos Asistente IA */
+    .ai-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+    .ai-chip {
+      background: #eef4fa; color: var(--primary); border: 1px solid #cbd5e1;
+      font-size: 0.82rem; padding: 7px 11px; border-radius: 999px; min-height: auto;
+    }
+    .ai-chip:hover { background: #dbeafe; }
+    .chat-box {
+      border: 1px solid var(--border); background: #f8fafc; border-radius: 10px;
+      padding: 12px; max-height: 360px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;
+    }
+    .msg {
+      padding: 10px 13px; border-radius: 10px; font-size: 0.9rem; line-height: 1.45; max-width: 88%;
+      white-space: pre-line;
+    }
+    .msg.user { background: var(--primary); color: #fff; align-self: flex-end; }
+    .msg.bot { background: #ffffff; color: var(--text); border: 1px solid var(--border); align-self: flex-start; }
+    .chat-input-row { display: flex; gap: 8px; margin-top: 10px; }
+    .chat-input-row input { flex: 1; }
+
+    @media (max-width: 600px) {
+      .login-box { margin: 16px 10px; padding: 18px; }
+      .action-bar button { width: 100%; }
+      .chat-input-row { flex-direction: column; }
+    }
+    @media print {
+      header, .tabs, .no-print { display: none !important; }
+      body { background: #fff; }
+      .app { display: block !important; margin: 0; padding: 0; }
+      .panel { display: none !important; }
+      #tab-reportes { display: block !important; }
+      .card { border: none; padding: 0; }
+      .report-box { border: 1.5px solid #000; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>SIGAFF — Clínica de Fútbol "La Calle"</h1>
+      <p>Yananaco, Huancavelica · Gestión Móvil y Web</p>
+    </div>
+    <div class="badge-role" id="roleBadge">Modo Demo</div>
+  </header>
+
+  <section class="login-box" id="loginView">
+    <h2>Acceso a SIGAFF</h2>
+    <p>Selecciona un perfil para operar el sistema desde tu celular o PC.</p>
+    <label for="roleSelect">Perfil de acceso</label>
+    <select id="roleSelect">
+      <option value="Administrador / Entrenador">Administrador / Entrenador (Control total)</option>
+      <option value="Consulta de Apoderado">Apoderado / Padre de familia (Boletín individual)</option>
+    </select>
+    <label for="userInput">Usuario</label>
+    <input id="userInput" type="text" value="admin.lacalle" />
+    <div style="margin-top: 18px;">
+      <button type="button" onclick="enterApp()" style="width: 100%;">Ingresar al Sistema</button>
+    </div>
+  </section>
+
+  <main class="app" id="appView">
+    <div class="tabs no-print">
+      <button type="button" class="tab-btn active" onclick="showTab('dashboard', this)">Dashboard</button>
+      <button type="button" class="tab-btn" id="btnAlumnos" onclick="showTab('alumnos', this)">Alumnos y Matrículas (18)</button>
+      <button type="button" class="tab-btn" onclick="showTab('pagos', this)">Pagos</button>
+      <button type="button" class="tab-btn" onclick="showTab('asistencia', this)">Asistencia</button>
+      <button type="button" class="tab-btn" onclick="showTab('entrenamientos', this)">Entrenamientos y Videos</button>
+      <button type="button" class="tab-btn" onclick="showTab('reportes', this)">Informe Padres</button>
+      <button type="button" class="tab-btn" onclick="showTab('ia', this)">Asistente IA</button>
+      <button type="button" class="secondary" onclick="resetDemo()">Restaurar</button>
+      <button type="button" class="secondary" onclick="logoutApp()">Salir</button>
+    </div>
+
+    <!-- DASHBOARD -->
+    <section class="panel active" id="tab-dashboard">
+      <div class="kpis">
+        <div class="kpi"><span>Alumnos Registrados</span><strong id="kpiAlumnos">0</strong></div>
+        <div class="kpi"><span>Asistencia Promedio</span><strong id="kpiAsis">0%</strong></div>
+        <div class="kpi"><span>Mensualidades al Día</span><strong id="kpiPagados">0</strong></div>
+        <div class="kpi"><span>Sesiones Planificadas</span><strong id="kpiSesiones">0</strong></div>
+      </div>
+      <div class="card">
+        <h3>Resumen Operativo — Clínica de Fútbol "La Calle"</h3>
+        <p style="font-size:0.9rem; color:#334155; line-height:1.5;">
+          Gestiona matrículas con fecha de inscripción, cobros (Yape, BCP, Banco de la Nación, Efectivo), asistencia en campo, sesiones, videos guía, boletines individuales y consultas inteligentes con IA.
+        </p>
+        <div id="catSummary" style="margin-top:12px;"></div>
+      </div>
+    </section>
+
+    <!-- ALUMNOS Y MATRÍCULAS -->
+    <section class="panel" id="tab-alumnos">
+      <div class="card no-print">
+        <h3>Registrar Nuevo Alumno y Matrícula</h3>
+        <div class="grid-2">
+          <div><label>Nombre completo del alumno</label><input id="newName" placeholder="Ej. Mateo Quispe Huamán" /></div>
+          <div>
+            <label>Categoría formativa</label>
+            <select id="newCat">
+              <option>Sub-6</option><option>Sub-8</option><option>Sub-10</option><option>Sub-12</option>
+            </select>
+          </div>
+          <div><label>Fecha de inscripción</label><input id="newEnrollDate" type="date" /></div>
+          <div><label>Nombre del papá / apoderado</label><input id="newGuardian" placeholder="Ej. Elena Huamán" /></div>
+          <div><label>Celular WhatsApp (9 dígitos)</label><input id="newPhone" type="tel" placeholder="Ej. 967123456" /></div>
+          <div>
+            <label>Estado de pago inicial</label>
+            <select id="newPay">
+              <option value="Pagado">Pagado</option><option value="Pendiente">Pendiente</option><option value="Vencido">Vencido</option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-top:14px;"><button type="button" class="success" onclick="addStudent()">Agregar Alumno</button></div>
+      </div>
+
+      <div class="card">
+        <div class="toolbar">
+          <h3 style="margin:0;">Directorio Individual de Alumnos y Matrículas</h3>
+          <input id="searchInput" oninput="renderAll()" placeholder="Buscar nombre o categoría..." style="max-width:260px;" />
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Cód.</th><th>Alumno</th><th>Categoría</th><th>Inscripción</th><th>Próx. Pago (+30d)</th><th>Apoderado / Celular</th><th>Prom.</th><th>Asist.</th><th>Boletín</th></tr>
+            </thead>
+            <tbody id="studentsTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGOS -->
+    <section class="panel" id="tab-pagos">
+      <div class="card">
+        <h3>Control de Mensualidades y Fechas de Pago</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Alumno</th><th>Categoría</th><th>Fecha Inscripción</th><th>Próxima Fecha de Pago</th><th>Medio</th><th>Estado</th><th>Acción</th></tr>
+            </thead>
+            <tbody id="paymentsTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ASISTENCIA -->
+    <section class="panel" id="tab-asistencia">
+      <div class="card">
+        <h3>Registro de Asistencia — Campo Yananaco</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Alumno</th><th>Categoría</th><th>% Asistencia</th><th>Ajuste</th></tr>
+            </thead>
+            <tbody id="attendanceTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENTRENAMIENTOS, VIDEOS Y BIBLIOTECA -->
+    <section class="panel" id="tab-entrenamientos">
+      <div class="card no-print">
+        <h3>Videos Guía para el Entrenador</h3>
+        <p style="font-size:0.84rem; color:var(--muted); margin-bottom:8px;">
+          Los enlaces de YouTube se abren directamente en tu navegador o app de YouTube; los archivos o enlaces directos (.mp4 / .webm) se reproducen aquí mismo.
+        </p>
+        <div class="grid-2">
+          <div><label>Título del video guía</label><input id="vidTitle" placeholder="Ej. Agilidad y velocidad en fútbol base" /></div>
+          <div>
+            <label>Categoría</label>
+            <select id="vidCat">
+              <option>Sub-6</option><option>Sub-8</option><option>Sub-10</option><option>Sub-12</option><option>Todas las categorías</option>
+            </select>
+          </div>
+          <div>
+            <label>Enlace de YouTube o video (.mp4 / .webm)</label>
+            <input id="vidUrl" placeholder="https://www.youtube.com/results?search_query=ejercicios+agilidad+velocidad+futbol+base" />
+          </div>
+          <div>
+            <label>O elegir video desde tu celular / equipo</label>
+            <input id="vidFile" type="file" accept="video/*" onchange="handleLocalVideoFile(this)" />
+          </div>
+        </div>
+        <div style="margin-top:12px;"><button type="button" class="success" onclick="addVideoGuide()">Guardar Video Guía</button></div>
+        <div class="lib-grid" id="videoGuidesGrid" style="margin-top:14px;"></div>
+      </div>
+
+      <div class="card no-print">
+        <h3>Biblioteca de Entrenamientos Base (Toca para cargar)</h3>
+        <div class="lib-grid" id="trainingLibrary"></div>
+      </div>
+
+      <div class="card no-print">
+        <h3>Planificar Sesión de Entrenamiento</h3>
+        <div class="grid-2">
+          <div><label>Fecha de sesión</label><input id="trDate" type="date" /></div>
+          <div>
+            <label>Categoría</label>
+            <select id="trCat">
+              <option>Sub-6</option><option>Sub-8</option><option>Sub-10</option><option>Sub-12</option><option>Todas las categorías</option>
+            </select>
+          </div>
+          <div><label>Enfoque técnico / táctico / físico</label><input id="trFocus" placeholder="Ej. Velocidad, pase y control" /></div>
+          <div><label>Duración (minutos)</label><input id="trMins" type="number" value="75" /></div>
+        </div>
+        <label>Estructura de ejercicios y consignas</label>
+        <textarea id="trNotes" rows="2" placeholder="Calentamiento, circuito técnico y partido reducido..."></textarea>
+        <div style="margin-top:12px;"><button type="button" class="success" onclick="addTraining()">Guardar Entrenamiento</button></div>
+      </div>
+
+      <div class="card">
+        <h3>Historial de Entrenamientos Programados</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Fecha</th><th>Categoría</th><th>Enfoque</th><th>Duración</th><th>Detalle</th></tr>
+            </thead>
+            <tbody id="trainingsTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- INFORME INDIVIDUAL A PADRES -->
+    <section class="panel" id="tab-reportes">
+      <div class="card">
+        <div class="toolbar no-print">
+          <h3 style="margin:0;">Boletín Individual por Niño</h3>
+          <div style="width:100%; max-width:320px;">
+            <label for="reportStudentSelect" style="margin-top:4px;">Seleccionar niño</label>
+            <select id="reportStudentSelect" onchange="renderReport()"></select>
+          </div>
+        </div>
+
+        <div class="no-print" style="background:#f8fafc; padding:12px; border-radius:8px; border:1px solid var(--border); margin-top:8px;">
+          <p style="font-size:0.86rem; font-weight:bold; color:var(--primary); margin-bottom:6px;">
+            Calificar avance individual (0.0 a 10.0)
+          </p>
+          <div class="grid-3">
+            <div><label>Velocidad</label><input id="skVelocidad" type="number" min="0" max="10" step="0.1" oninput="updateStudentSkills()" /></div>
+            <div><label>Pase y control</label><input id="skPaseControl" type="number" min="0" max="10" step="0.1" oninput="updateStudentSkills()" /></div>
+            <div><label>Definición</label><input id="skDefinicion" type="number" min="0" max="10" step="0.1" oninput="updateStudentSkills()" /></div>
+            <div><label>Agilidad física</label><input id="skAgilidad" type="number" min="0" max="10" step="0.1" oninput="updateStudentSkills()" /></div>
+            <div><label>Comprensión táctica</label><input id="skTactica" type="number" min="0" max="10" step="0.1" oninput="updateStudentSkills()" /></div>
+            <div><label>Recuperación defensiva</label><input id="skDefensiva" type="number" min="0" max="10" step="0.1" oninput="updateStudentSkills()" /></div>
+          </div>
+
+          <div class="grid-2" style="margin-top:8px;">
+            <div>
+              <label>Celular WhatsApp del apoderado</label>
+              <input id="editGuardianPhone" type="tel" oninput="updateStudentSkills()" placeholder="Ej. 967123456" />
+            </div>
+            <div>
+              <label>Observación personalizada</label>
+              <input id="editStudentNote" oninput="updateStudentSkills()" placeholder="Observación individual..." />
+            </div>
+          </div>
+        </div>
+
+        <div class="report-box" id="reportCard"></div>
+
+        <div class="action-bar no-print">
+          <button type="button" class="wa" onclick="sendWhatsAppSingle()">Enviar por WhatsApp</button>
+          <button type="button" class="success" onclick="copyReportText()">Copiar Informe</button>
+          <button type="button" onclick="window.print()">Imprimir / Guardar PDF</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ASISTENTE IA DE CONSULTAS -->
+    <section class="panel" id="tab-ia">
+      <div class="card">
+        <h3>Asistente IA de Consultas — SIGAFF</h3>
+        <p style="font-size:0.86rem; color:var(--muted);">
+          Consulta en tiempo real los datos de alumnos, mensualidades pendientes/vencidas, asistencia, rendimiento por categoría o recomendaciones de entrenamiento.
+        </p>
+
+        <div class="ai-chips">
+          <button type="button" class="ai-chip" onclick="askPreset('Resumen general de la academia')">Resumen general</button>
+          <button type="button" class="ai-chip" onclick="askPreset('¿Quiénes tienen pagos vencidos o pendientes?')">Pagos vencidos y pendientes</button>
+          <button type="button" class="ai-chip" onclick="askPreset('Alumnos con baja asistencia')">Alertas de asistencia</button>
+          <button type="button" class="ai-chip" onclick="askPreset('Mejores promedios formativos')">Mejores promedios</button>
+          <button type="button" class="ai-chip" onclick="askPreset('Recomendación de entrenamiento')">Sugerencia de entrenamiento</button>
+        </div>
+
+        <div class="chat-box" id="aiChatBox">
+          <div class="msg bot">Hola. Soy el asistente de consultas de SIGAFF. Puedes tocar una consulta rápida arriba o escribir el nombre de un alumno (ej. "Liam Condori") o una pregunta sobre pagos, asistencia o entrenamientos.</div>
+        </div>
+
+        <div class="chat-input-row">
+          <input id="aiQueryInput" placeholder="Ej. ¿Cómo va Matías Soto? o ¿Quién debe mensualidad?" onkeydown="if(event.key==='Enter') sendAiQuery()" />
+          <button type="button" class="success" onclick="sendAiQuery()">Consultar IA</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "sigaff_lacalle_v5";
+    let uploadedVideoObjectUrl = "";
+
+    const defaultStudents = [
+      { id: "SIG-01", name: "Liam Condori Flores", cat: "Sub-6", enrollDate: "2026-11-05", guardian: "Rosa Flores", phone: "967110101", att: 95, pay: "Pagado", method: "Yape",
+        skills: { velocidad: 8.5, paseControl: 8.4, definicion: 8.0, agilidad: 8.8, tactica: 8.0, defensiva: 8.2 },
+        note: "Muestra buena coordinación motriz y entusiasmo en juegos con balón." },
+      { id: "SIG-02", name: "Thiago Pérez Cárdenas", cat: "Sub-6", enrollDate: "2026-11-05", guardian: "Marco Pérez", phone: "967110102", att: 90, pay: "Pagado", method: "Efectivo",
+        skills: { velocidad: 8.2, paseControl: 8.3, definicion: 7.9, agilidad: 8.4, tactica: 8.0, defensiva: 8.1 },
+        note: "Participa activamente y mejora su conducción con ambos perfiles." },
+      { id: "SIG-03", name: "Dylan Huamán Taipe", cat: "Sub-6", enrollDate: "2026-11-02", guardian: "Nadia Taipe", phone: "967110103", att: 85, pay: "Pendiente", method: "Yape",
+        skills: { velocidad: 8.0, paseControl: 7.9, definicion: 7.8, agilidad: 8.2, tactica: 7.7, defensiva: 8.0 },
+        note: "Buen compañerismo; reforzar asistencia continua a las sesiones." },
+      { id: "SIG-04", name: "Matías Soto Palomino", cat: "Sub-8", enrollDate: "2026-11-10", guardian: "José Soto", phone: "967110104", att: 100, pay: "Pagado", method: "BCP",
+        skills: { velocidad: 9.0, paseControl: 9.2, definicion: 8.8, agilidad: 9.0, tactica: 8.9, defensiva: 8.7 },
+        note: "Asistencia perfecta y excelente precisión en pases cortos." },
+      { id: "SIG-05", name: "Gael Quispe Machuca", cat: "Sub-8", enrollDate: "2026-11-12", guardian: "Lucía Machuca", phone: "967110105", att: 92, pay: "Pagado", method: "Yape",
+        skills: { velocidad: 8.6, paseControl: 8.5, definicion: 8.3, agilidad: 8.5, tactica: 8.4, defensiva: 8.4 },
+        note: "Gran avance en control orientado y disciplina táctica." },
+      { id: "SIG-06", name: "Noah Rojas Ccanto", cat: "Sub-8", enrollDate: "2026-10-28", guardian: "Carlos Rojas", phone: "967110106", att: 80, pay: "Vencido", method: "Efectivo",
+        skills: { velocidad: 7.9, paseControl: 7.7, definicion: 7.5, agilidad: 8.0, tactica: 7.6, defensiva: 7.8 },
+        note: "Requiere mayor regularidad en asistencia para consolidar ritmo." },
+      { id: "SIG-07", name: "Ian Mendoza Laura", cat: "Sub-8", enrollDate: "2026-11-15", guardian: "Sonia Laura", phone: "967110107", att: 95, pay: "Pagado", method: "Banco de la Nación",
+        skills: { velocidad: 8.7, paseControl: 8.9, definicion: 8.5, agilidad: 8.6, tactica: 8.8, defensiva: 8.5 },
+        note: "Destaca por su visión de juego y apoyo constante al equipo." },
+      { id: "SIG-08", name: "Axel Vargas Paucar", cat: "Sub-8", enrollDate: "2026-11-01", guardian: "David Vargas", phone: "967110108", att: 88, pay: "Pendiente", method: "Yape",
+        skills: { velocidad: 8.3, paseControl: 8.1, definicion: 8.4, agilidad: 8.2, tactica: 7.9, defensiva: 7.8 },
+        note: "Progreso favorable en regate y definición en espacio reducido." },
+      { id: "SIG-09", name: "Enzo Ramos Choque", cat: "Sub-10", enrollDate: "2026-11-18", guardian: "Esther Choque", phone: "967110109", att: 94, pay: "Pagado", method: "Yape",
+        skills: { velocidad: 8.9, paseControl: 8.8, definicion: 8.7, agilidad: 8.8, tactica: 8.9, defensiva: 8.6 },
+        note: "Excelente actitud competitiva y liderazgo positivo en cancha." },
+      { id: "SIG-10", name: "Bruno Aponte Solís", cat: "Sub-10", enrollDate: "2026-11-20", guardian: "Raúl Aponte", phone: "967110110", att: 90, pay: "Pagado", method: "Efectivo",
+        skills: { velocidad: 8.3, paseControl: 8.5, definicion: 8.1, agilidad: 8.4, tactica: 8.5, defensiva: 8.7 },
+        note: "Buen dominio del balón bajo presión y solidaridad defensiva." },
+      { id: "SIG-11", name: "Caleb Torres Ñahui", cat: "Sub-10", enrollDate: "2026-10-25", guardian: "Milagros Ñahui", phone: "967110111", att: 78, pay: "Vencido", method: "Yape",
+        skills: { velocidad: 7.8, paseControl: 7.6, definicion: 7.5, agilidad: 7.7, tactica: 7.5, defensiva: 7.6 },
+        note: "Se recomienda regularizar asistencia y mensualidad pendiente." },
+      { id: "SIG-12", name: "Dante Lima Orejón", cat: "Sub-10", enrollDate: "2026-11-22", guardian: "Pedro Lima", phone: "967110112", att: 92, pay: "Pagado", method: "BCP",
+        skills: { velocidad: 8.7, paseControl: 8.4, definicion: 8.8, agilidad: 8.5, tactica: 8.3, defensiva: 8.1 },
+        note: "Muy buen desempeño en transiciones ofensivas y remate." },
+      { id: "SIG-13", name: "Emiliano Sulca Rojas", cat: "Sub-10", enrollDate: "2026-11-24", guardian: "Carmen Rojas", phone: "967110113", att: 96, pay: "Pagado", method: "Yape",
+        skills: { velocidad: 8.8, paseControl: 9.1, definicion: 8.9, agilidad: 8.9, tactica: 8.9, defensiva: 8.7 },
+        note: "Rendimiento sobresaliente en técnica individual y concentración." },
+      { id: "SIG-14", name: "Fabio Castro Huayra", cat: "Sub-12", enrollDate: "2026-11-25", guardian: "Luis Castro", phone: "967110114", att: 91, pay: "Pagado", method: "Efectivo",
+        skills: { velocidad: 8.5, paseControl: 8.7, definicion: 8.4, agilidad: 8.5, tactica: 8.9, defensiva: 8.6 },
+        note: "Buena lectura táctica y orden posicional durante los partidos." },
+      { id: "SIG-15", name: "Gaelito Rivera Pomar", cat: "Sub-12", enrollDate: "2026-11-01", guardian: "Diana Pomar", phone: "967110115", att: 86, pay: "Pendiente", method: "Yape",
+        skills: { velocidad: 8.4, paseControl: 8.2, definicion: 8.0, agilidad: 8.5, tactica: 8.1, defensiva: 8.2 },
+        note: "Evolución constante en resistencia física y pase largo." },
+      { id: "SIG-16", name: "Iker Galindo Quispe", cat: "Sub-12", enrollDate: "2026-11-27", guardian: "Hugo Galindo", phone: "967110116", att: 95, pay: "Pagado", method: "Yape",
+        skills: { velocidad: 8.8, paseControl: 8.9, definicion: 8.7, agilidad: 8.8, tactica: 8.8, defensiva: 8.7 },
+        note: "Referente de disciplina y esfuerzo en cada entrenamiento." },
+      { id: "SIG-17", name: "Jair Sedano Taipe", cat: "Sub-12", enrollDate: "2026-11-28", guardian: "Marisol Taipe", phone: "967110117", att: 89, pay: "Pagado", method: "Banco de la Nación",
+        skills: { velocidad: 8.2, paseControl: 8.4, definicion: 8.0, agilidad: 8.3, tactica: 8.5, defensiva: 8.6 },
+        note: "Buen manejo de tiempos y recuperación rápida tras pérdida." },
+      { id: "SIG-18", name: "Kevin Boza Morales", cat: "Sub-12", enrollDate: "2026-11-30", guardian: "César Boza", phone: "967110118", att: 93, pay: "Pagado", method: "Yape",
+        skills: { velocidad: 8.7, paseControl: 8.8, definicion: 8.6, agilidad: 8.7, tactica: 8.7, defensiva: 8.5 },
+        note: "Destaca por su precisión técnica y compromiso con el grupo." }
+    ];
+
+    const trainingLibrary = [
+      {
+        title: "Velocidad, Agilidad Física y Reacción",
+        cat: "Sub-8",
+        focus: "Velocidad de reacción, agilidad física y arrancadas cortas",
+        mins: 75,
+        notes: "Escalera de coordinación (15 min), cambios de dirección con estímulo visual/auditivo (20 min), sprints de 10-15m con balón (20 min) y juego de relevos (20 min)."
+      },
+      {
+        title: "Pase, Control Orientado y Definición",
+        cat: "Sub-10",
+        focus: "Pase y control orientado + definición en área",
+        mins: 80,
+        notes: "Circuito de pases en triángulo y control orientado al perfil hábil (25 min), rondos 4v2 con límite de toques (20 min) y finalización tras pared (35 min)."
+      },
+      {
+        title: "Comprensión Táctica y Espacios",
+        cat: "Sub-12",
+        focus: "Comprensión táctica, amplitud y apoyos",
+        mins: 85,
+        notes: "Rondo posicional 6v2 (20 min), trabajo de líneas de pase y basculación sin balón (25 min) y partido condicionado con zonas de bonificación (40 min)."
+      },
+      {
+        title: "Recuperación Defensiva y Transición",
+        cat: "Sub-12",
+        focus: "Recuperación defensiva tras pérdida y repliegue",
+        mins: 80,
+        notes: "Activación y agilidad defensiva (15 min), 4v4+2 con regla de 5 segundos para recuperar tras pérdida (30 min) y transiciones defensa-ataque (35 min)."
+      }
+    ];
+
+    const defaultTrainings = [
+      { date: "2026-12-03", cat: "Sub-6", focus: "Psicomotricidad, pase y control básico", mins: 60, notes: "Circuito de conos, conducción y pase suave con borde interno, juego lúdico 3v3." },
+      { date: "2026-12-04", cat: "Sub-8", focus: "Agilidad física, control orientado y definición", mins: 75, notes: "Escalera y vallas bajas, control orientado y remate a portería pequeña." }
+    ];
+
+    const defaultVideos = [
+      {
+        title: "Ejercicios de agilidad y velocidad en fútbol base",
+        cat: "Sub-8",
+        url: "https://www.youtube.com/results?search_query=ejercicios+agilidad+velocidad+futbol+base"
+      },
+      {
+        title: "Rondo 4v2 y pase rápido",
+        cat: "Sub-10",
+        url: "https://www.youtube.com/results?search_query=rondo+4v2+futbol+entrenamiento"
+      }
+    ];
+
+    function cloneObj(o) {
+      return JSON.parse(JSON.stringify(o));
+    }
+
+    function todayISO() {
+      return new Date().toISOString().split("T")[0];
+    }
+
+    function getNextPaymentDate(enrollDateStr) {
+      if (!enrollDateStr) return todayISO();
+      const parts = enrollDateStr.split("-").map(Number);
+      if (parts.length !== 3) return enrollDateStr;
+      const d = new Date(parts[0], parts[1] - 1, parts[2]);
+      d.setDate(d.getDate() + 30);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    let state = loadState();
+
+    function getAvgSkill(s) {
+      const k = s.skills || {};
+      const vals = [
+        Number(k.velocidad ?? 8),
+        Number(k.paseControl ?? 8),
+        Number(k.definicion ?? 8),
+        Number(k.agilidad ?? 8),
+        Number(k.tactica ?? 8),
+        Number(k.defensiva ?? 8)
+      ];
+      return vals.reduce((a, b) => a + b, 0) / vals.length;
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed.students) || !parsed.students.length) parsed.students = cloneObj(defaultStudents);
+          parsed.students.forEach((s, i) => {
+            if (!s.enrollDate) s.enrollDate = defaultStudents[i]?.enrollDate || todayISO();
+          });
+          if (!Array.isArray(parsed.trainings) || !parsed.trainings.length) parsed.trainings = cloneObj(defaultTrainings);
+          if (!Array.isArray(parsed.videos) || !parsed.videos.length) parsed.videos = cloneObj(defaultVideos);
+          return parsed;
+        }
+      } catch (e) {}
+      return {
+        role: "Administrador / Entrenador",
+        students: cloneObj(defaultStudents),
+        trainings: cloneObj(defaultTrainings),
+        videos: cloneObj(defaultVideos)
+      };
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function enterApp() {
+      state.role = document.getElementById("roleSelect").value;
+      saveState();
+      document.getElementById("roleBadge").textContent = "Rol: " + state.role;
+      document.getElementById("loginView").style.display = "none";
+      document.getElementById("appView").style.display = "block";
+      const today = todayISO();
+      const trDate = document.getElementById("trDate");
+      const newEnrollDate = document.getElementById("newEnrollDate");
+      if (trDate && !trDate.value) trDate.value = today;
+      if (newEnrollDate && !newEnrollDate.value) newEnrollDate.value = today;
+      renderLibrary();
+      renderVideos();
+      renderAll();
+    }
+
+    function logoutApp() {
+      document.getElementById("appView").style.display = "none";
+      document.getElementById("loginView").style.display = "block";
+      document.getElementById("roleBadge").textContent = "Modo Demo";
+    }
+
+    function resetDemo() {
+      state = {
+        role: state.role || "Administrador / Entrenador",
+        students: cloneObj(defaultStudents),
+        trainings: cloneObj(defaultTrainings),
+        videos: cloneObj(defaultVideos)
+      };
+      saveState();
+      renderVideos();
+      renderAll();
+    }
+
+    function showTab(tabId, btn) {
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      const panel = document.getElementById("tab-" + tabId);
+      panel.classList.add("active");
+      if (btn) {
+        btn.classList.add("active");
+        btn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      }
+      if (tabId === "reportes") renderReport();
+      if (tabId === "entrenamientos") renderVideos();
+    }
+
+    function openSingleReport(studentId) {
+      const sel = document.getElementById("reportStudentSelect");
+      sel.value = studentId;
+      const reportBtn = Array.from(document.querySelectorAll(".tab-btn")).find(b => b.textContent.includes("Informe"));
+      showTab("reportes", reportBtn);
+      renderReport();
+    }
+
+    function renderLibrary() {
+      const box = document.getElementById("trainingLibrary");
+      if (!box) return;
+      box.innerHTML = trainingLibrary.map((item, idx) => `
+        <div class="lib-item">
+          <div>
+            <span class="pill ok" style="margin-bottom:6px;">${item.cat} · ${item.mins} min</span>
+            <h4>${item.title}</h4>
+            <p style="margin-top:6px;">${item.notes}</p>
+          </div>
+          <button type="button" class="secondary" onclick="loadTemplate(${idx})">Usar en Planificación</button>
+        </div>
+      `).join("");
+    }
+
+    function loadTemplate(idx) {
+      const item = trainingLibrary[idx];
+      if (!item) return;
+      document.getElementById("trCat").value = item.cat;
+      document.getElementById("trFocus").value = item.focus;
+      document.getElementById("trMins").value = item.mins;
+      document.getElementById("trNotes").value = item.notes;
+      document.getElementById("trFocus").focus();
+    }
+
+    function handleLocalVideoFile(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      if (uploadedVideoObjectUrl) URL.revokeObjectURL(uploadedVideoObjectUrl);
+      uploadedVideoObjectUrl = URL.createObjectURL(file);
+      document.getElementById("vidUrl").value = uploadedVideoObjectUrl;
+      if (!document.getElementById("vidTitle").value.trim()) {
+        document.getElementById("vidTitle").value = file.name.replace(/\.[^/.]+$/, "");
+      }
+    }
+
+    function isDirectVideoFile(url) {
+      return /^blob:|^data:video\/|\.(mp4|webm|ogg)(\?|#|$)/i.test(url || "");
+    }
+
+    function addVideoGuide() {
+      const title = document.getElementById("vidTitle").value.trim();
+      const cat = document.getElementById("vidCat").value;
+      let url = document.getElementById("vidUrl").value.trim();
+      if (!title || !url) return alert("Escribe un título y un enlace o selecciona un video.");
+      if (!/^https?:\/\/|^blob:/i.test(url)) url = "https://" + url;
+      if (!Array.isArray(state.videos)) state.videos = [];
+      state.videos.unshift({ title, cat, url });
+      document.getElementById("vidTitle").value = "";
+      document.getElementById("vidUrl").value = "";
+      const fileEl = document.getElementById("vidFile");
+      if (fileEl) fileEl.value = "";
+      saveState();
+      renderVideos();
+    }
+
+    function deleteVideoGuide(index) {
+      if (!Array.isArray(state.videos)) return;
+      state.videos.splice(index, 1);
+      saveState();
+      renderVideos();
+    }
+
+    function renderVideos() {
+      const grid = document.getElementById("videoGuidesGrid");
+      if (!grid) return;
+      const list = Array.isArray(state.videos) ? state.videos : [];
+      if (!list.length) {
+        grid.innerHTML = `<p style="color:var(--muted); font-size:0.88rem;">No hay videos guía registrados.</p>`;
+        return;
+      }
+      grid.innerHTML = list.map((v, i) => {
+        const direct = isDirectVideoFile(v.url);
+        return `
+          <div class="lib-item">
+            <div>
+              <span class="pill ok" style="margin-bottom:6px;">${v.cat}</span>
+              <h4>${v.title}</h4>
+              ${direct
+                ? `<video class="player-box" src="${v.url}" controls playsinline preload="metadata"></video>`
+                : `<div class="link-preview">Enlace externo (evita bloqueo en reproductor embebido):<br/>${v.url}</div>`
+              }
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              ${!direct ? `<a href="${v.url}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;"><button type="button">Abrir Video</button></a>` : ""}
+              <button type="button" class="danger" onclick="deleteVideoGuide(${i})">Quitar</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function pillClass(status) {
+      if (status === "Pagado") return "pill ok";
+      if (status === "Pendiente") return "pill pend";
+      return "pill venc";
+    }
+
+    function addStudent() {
+      const name = document.getElementById("newName").value.trim();
+      const cat = document.getElementById("newCat").value;
+      const enrollDate = document.getElementById("newEnrollDate").value || todayISO();
+      const guardian = document.getElementById("newGuardian").value.trim() || "Apoderado por registrar";
+      const phone = document.getElementById("newPhone").value.trim() || "967000000";
+      const pay = document.getElementById("newPay").value;
+      if (!name) return alert("Escribe el nombre del alumno.");
+      const nextNum = String(state.students.length + 1).padStart(2, "0");
+      state.students.push({
+        id: "SIG-" + nextNum, name, cat, enrollDate, guardian, phone, att: 100, pay, method: "Yape",
+        skills: { velocidad: 8.0, paseControl: 8.0, definicion: 8.0, agilidad: 8.0, tactica: 8.0, defensiva: 8.0 },
+        note: "Incorporación reciente a la academia; adaptación positiva."
+      });
+      document.getElementById("newName").value = "";
+      document.getElementById("newEnrollDate").value = todayISO();
+      document.getElementById("newGuardian").value = "";
+      document.getElementById("newPhone").value = "";
+      saveState();
+      renderAll();
+    }
+
+    function addTraining() {
+      const date = document.getElementById("trDate").value || todayISO();
+      const cat = document.getElementById("trCat").value;
+      const focus = document.getElementById("trFocus").value.trim();
+      const mins = Number(document.getElementById("trMins").value) || 75;
+      const notes = document.getElementById("trNotes").value.trim() || "Sesión práctica en cancha de Yananaco.";
+      if (!focus) return alert("Ingresa el enfoque del entrenamiento.");
+      state.trainings.unshift({ date, cat, focus, mins, notes });
+      document.getElementById("trFocus").value = "";
+      document.getElementById("trNotes").value = "";
+      saveState();
+      renderAll();
+    }
+
+    function togglePay(id) {
+      const s = state.students.find(x => x.id === id);
+      if (!s) return;
+      const order = ["Pagado", "Pendiente", "Vencido"];
+      s.pay = order[(order.indexOf(s.pay) + 1) % order.length];
+      if (s.pay === "Pagado") {
+        s.enrollDate = getNextPaymentDate(s.enrollDate);
+      }
+      saveState();
+      renderAll();
+    }
+
+    function markAtt(id, delta) {
+      const s = state.students.find(x => x.id === id);
+      if (!s) return;
+      s.att = Math.max(0, Math.min(100, s.att + delta));
+      saveState();
+      renderAll();
+    }
+
+    function getSelectedStudent() {
+      const sel = document.getElementById("reportStudentSelect");
+      return state.students.find(x => x.id === sel.value) || state.students[0];
+    }
+
+    function clampScore(val) {
+      const n = parseFloat(val);
+      if (isNaN(n)) return 0;
+      return Math.max(0, Math.min(10, n));
+    }
+
+    function updateStudentSkills() {
+      const s = getSelectedStudent();
+      if (!s) return;
+      s.skills = {
+        velocidad: clampScore(document.getElementById("skVelocidad").value),
+        paseControl: clampScore(document.getElementById("skPaseControl").value),
+        definicion: clampScore(document.getElementById("skDefinicion").value),
+        agilidad: clampScore(document.getElementById("skAgilidad").value),
+        tactica: clampScore(document.getElementById("skTactica").value),
+        defensiva: clampScore(document.getElementById("skDefensiva").value)
+      };
+      s.phone = document.getElementById("editGuardianPhone").value.trim();
+      s.note = document.getElementById("editStudentNote").value;
+      saveState();
+      renderReportBoxOnly(s);
+    }
+
+    function renderReportBoxOnly(s) {
+      const box = document.getElementById("reportCard");
+      if (!box || !s) return;
+      const sk = s.skills || {};
+      const avg = getAvgSkill(s).toFixed(1);
+      const nextPay = getNextPaymentDate(s.enrollDate);
+      box.innerHTML = `
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; border-bottom:1px solid var(--border); padding-bottom:10px; margin-bottom:12px;">
+          <div>
+            <h4 style="color:var(--primary); font-size:1.05rem;">Boletín Individual — Clínica de Fútbol "La Calle"</h4>
+            <p style="font-size:0.84rem; color:var(--muted);">Yananaco, Huancavelica · Código: ${s.id}</p>
+          </div>
+          <span class="pill ok">Promedio: ${avg} / 10</span>
+        </div>
+        <p style="font-size:0.9rem; margin-bottom:12px;">
+          <strong>Deportista:</strong> ${s.name} · <strong>Categoría:</strong> ${s.cat}<br/>
+          <strong>Fecha de inscripción:</strong> ${s.enrollDate || "—"} · <strong>Próximo pago:</strong> ${nextPay}<br/>
+          <strong>Apoderado:</strong> ${s.guardian} · <strong>Celular:</strong> ${s.phone || "No registrado"}<br/>
+          <strong>Asistencia:</strong> ${s.att}% · <strong>Mensualidad:</strong> <span class="${pillClass(s.pay)}">${s.pay} (${s.method})</span>
+        </p>
+        <table>
+          <thead><tr><th>Indicador</th><th>Calificación</th></tr></thead>
+          <tbody>
+            <tr><td>Velocidad</td><td><strong>${Number(sk.velocidad ?? 8).toFixed(1)} / 10</strong></td></tr>
+            <tr><td>Pase y control</td><td><strong>${Number(sk.paseControl ?? 8).toFixed(1)} / 10</strong></td></tr>
+            <tr><td>Definición</td><td><strong>${Number(sk.definicion ?? 8).toFixed(1)} / 10</strong></td></tr>
+            <tr><td>Agilidad física</td><td><strong>${Number(sk.agilidad ?? 8).toFixed(1)} / 10</strong></td></tr>
+            <tr><td>Comprensión táctica</td><td><strong>${Number(sk.tactica ?? 8).toFixed(1)} / 10</strong></td></tr>
+            <tr><td>Recuperación defensiva</td><td><strong>${Number(sk.defensiva ?? 8).toFixed(1)} / 10</strong></td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top:12px; font-size:0.9rem; background:#f8fafc; padding:10px; border-radius:8px;">
+          <strong>Observación del entrenador:</strong> ${s.note || "Sin observaciones."}
+        </p>
+      `;
+    }
+
+    function renderReport() {
+      const sel = document.getElementById("reportStudentSelect");
+      if (!sel || !state.students.length) return;
+      const current = sel.value;
+      sel.innerHTML = state.students.map(s => `<option value="${s.id}">${s.id} — ${s.name} (${s.cat})</option>`).join("");
+      if (current && state.students.some(s => s.id === current)) sel.value = current;
+      const s = getSelectedStudent();
+      if (!s) return;
+      const sk = s.skills || {};
+      document.getElementById("skVelocidad").value = sk.velocidad ?? 8;
+      document.getElementById("skPaseControl").value = sk.paseControl ?? 8;
+      document.getElementById("skDefinicion").value = sk.definicion ?? 8;
+      document.getElementById("skAgilidad").value = sk.agilidad ?? 8;
+      document.getElementById("skTactica").value = sk.tactica ?? 8;
+      document.getElementById("skDefensiva").value = sk.defensiva ?? 8;
+      document.getElementById("editGuardianPhone").value = s.phone || "";
+      document.getElementById("editStudentNote").value = s.note || "";
+      renderReportBoxOnly(s);
+    }
+
+    function buildSingleReportText(s) {
+      const sk = s.skills || {};
+      const avg = getAvgSkill(s).toFixed(1);
+      const nextPay = getNextPaymentDate(s.enrollDate);
+      return [
+        `CLÍNICA DE FÚTBOL "LA CALLE" — YANANACO, HUANCAVELICA`,
+        `INFORME INDIVIDUAL DE AVANCE DEL DEPORTISTA`,
+        `----------------------------------------`,
+        `Deportista: ${s.name} (${s.id}) · Categoría: ${s.cat}`,
+        `Fecha de inscripción: ${s.enrollDate || "—"} · Próximo pago: ${nextPay}`,
+        `Apoderado: ${s.guardian}`,
+        `Asistencia: ${s.att}% · Promedio de avance: ${avg} / 10`,
+        `• Velocidad: ${Number(sk.velocidad ?? 8).toFixed(1)} / 10`,
+        `• Pase y control: ${Number(sk.paseControl ?? 8).toFixed(1)} / 10`,
+        `• Definición: ${Number(sk.definicion ?? 8).toFixed(1)} / 10`,
+        `• Agilidad física: ${Number(sk.agilidad ?? 8).toFixed(1)} / 10`,
+        `• Comprensión táctica: ${Number(sk.tactica ?? 8).toFixed(1)} / 10`,
+        `• Recuperación defensiva: ${Number(sk.defensiva ?? 8).toFixed(1)} / 10`,
+        `Mensualidad: ${s.pay} (${s.method})`,
+        `Observación del entrenador: ${s.note}`
+      ].join("\n");
+    }
+
+    function sendWhatsAppSingle() {
+      const s = getSelectedStudent();
+      if (!s) return;
+      const cleanPhone = (s.phone || "").replace(/\D/g, "");
+      const phoneWithCode = cleanPhone.length === 9 ? "51" + cleanPhone : cleanPhone;
+      const msg = encodeURIComponent(buildSingleReportText(s));
+      const url = phoneWithCode ? `https://wa.me/${phoneWithCode}?text=${msg}` : `https://wa.me/?text=${msg}`;
+      window.open(url, "_blank");
+    }
+
+    function copyReportText() {
+      const s = getSelectedStudent();
+      if (!s) return;
+      const text = buildSingleReportText(s);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => alert("Informe copiado al portapapeles."));
+      } else {
+        alert(text);
+      }
+    }
+
+    /* MOTOR DE CONSULTAS IA SOBRE LOS DATOS DE SIGAFF */
+    function askPreset(q) {
+      document.getElementById("aiQueryInput").value = q;
+      sendAiQuery();
+    }
+
+    function normalizeTxt(str) {
+      return (str || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    }
+
+    function generateAiAnswer(rawQuery) {
+      const q = normalizeTxt(rawQuery);
+      const list = state.students || [];
+      const avgAtt = list.length ? Math.round(list.reduce((a, b) => a + b.att, 0) / list.length) : 0;
+      const paid = list.filter(s => s.pay === "Pagado");
+      const pending = list.filter(s => s.pay === "Pendiente");
+      const overdue = list.filter(s => s.pay === "Vencido");
+
+      // 1. Búsqueda por nombre de alumno o código
+      const matchedStudent = list.find(s => {
+        const n = normalizeTxt(s.name);
+        const parts = n.split(" ").filter(p => p.length > 3);
+        return q.includes(n) || q.includes(normalizeTxt(s.id)) || parts.some(p => q.includes(p));
+      });
+
+      if (matchedStudent) {
+        const avg = getAvgSkill(matchedStudent).toFixed(1);
+        const nextPay = getNextPaymentDate(matchedStudent.enrollDate);
+        return [
+          `Ficha encontrada: ${matchedStudent.name} (${matchedStudent.id}) — Categoría ${matchedStudent.cat}`,
+          `• Inscripción: ${matchedStudent.enrollDate} | Próximo pago: ${nextPay}`,
+          `• Estado de mensualidad: ${matchedStudent.pay} (${matchedStudent.method})`,
+          `• Asistencia: ${matchedStudent.att}% | Promedio técnico-físico: ${avg} / 10`,
+          `• Apoderado: ${matchedStudent.guardian} (Cel. ${matchedStudent.phone})`,
+          `• Observación: ${matchedStudent.note}`
+        ].join("\n");
+      }
+
+      // 2. Consultas sobre pagos / deuda / morosidad
+      if (q.includes("pago") || q.includes("vencid") || q.includes("pendient") || q.includes("debe") || q.includes("cobro") || q.includes("mensualidad")) {
+        const vencTxt = overdue.length
+          ? overdue.map(s => `- ${s.name} (${s.cat}) · Próx. fecha: ${getNextPaymentDate(s.enrollDate)} · Apoderado: ${s.guardian} (${s.phone})`).join("\n")
+          : "Ninguno";
+        const pendTxt = pending.length
+          ? pending.map(s => `- ${s.name} (${s.cat}) · Próx. fecha: ${getNextPaymentDate(s.enrollDate)} · Apoderado: ${s.guardian} (${s.phone})`).join("\n")
+          : "Ninguno";
+        return [
+          `Estado de Cobranzas (${paid.length} al día / ${list.length} alumnos):`,
+          `\nVencidos (${overdue.length}):\n${vencTxt}`,
+          `\nPendientes (${pending.length}):\n${pendTxt}`
+        ].join("\n");
+      }
+
+      // 3. Consultas sobre asistencia
+      if (q.includes("asistencia") || q.includes("falta") || q.includes("baja")) {
+        const lowAtt = list.filter(s => s.att < 88).sort((a, b) => a.att - b.att);
+        const lowTxt = lowAtt.length
+          ? lowAtt.map(s => `- ${s.name} (${s.cat}): ${s.att}% de asistencia`).join("\n")
+          : "Todos los alumnos mantienen asistencia igual o superior al 88%.";
+        return [
+          `Análisis de Asistencia — Campo Yananaco:`,
+          `• Promedio general de la academia: ${avgAtt}%`,
+          `• Alumnos a reforzar (< 88%):\n${lowTxt}`
+        ].join("\n");
+      }
+
+      // 4. Ranking / mejores promedios
+      if (q.includes("mejor") || q.includes("promedio") || q.includes("rendimiento") || q.includes("nota")) {
+        const top = [...list].sort((a, b) => getAvgSkill(b) - getAvgSkill(a)).slice(0, 5);
+        return [
+          `Top 5 Promedios Formativos en SIGAFF:`,
+          ...top.map((s, idx) => `${idx + 1}. ${s.name} (${s.cat}) — ${getAvgSkill(s).toFixed(1)} / 10 (Asist. ${s.att}%)`)
+        ].join("\n");
+      }
+
+      // 5. Recomendación de entrenamiento
+      if (q.includes("entrenamiento") || q.includes("sesion") || q.includes("recomienda") || q.includes("sugerencia")) {
+        const sortedBySkill = [...list].sort((a, b) => getAvgSkill(a) - getAvgSkill(b));
+        const focusGroup = sortedBySkill[0];
+        return [
+          `Recomendación Metodológica según datos actuales:`,
+          `• Se sugiere priorizar seguimiento individual en ${focusGroup.cat} (caso a reforzar: ${focusGroup.name}, promedio ${getAvgSkill(focusGroup).toFixed(1)}/10).`,
+          `• Puedes cargar la plantilla "Velocidad, Agilidad Física y Reacción" o "Pase, Control Orientado y Definición" en la pestaña Entrenamientos y Videos.`
+        ].join("\n");
+      }
+
+      // 6. Resumen general por defecto
+      const cats = ["Sub-6", "Sub-8", "Sub-10", "Sub-12"].map(c => `${c}: ${list.filter(x => x.cat === c).length}`).join(" | ");
+      return [
+        `Resumen General SIGAFF — Clínica de Fútbol "La Calle":`,
+        `• Total de alumnos: ${list.length} (${cats})`,
+        `• Asistencia promedio: ${avgAtt}%`,
+        `• Mensualidades: ${paid.length} Pagadas, ${pending.length} Pendientes, ${overdue.length} Vencidas`,
+        `• Sesiones planificadas: ${state.trainings.length}`,
+        `\nTip: Escribe el nombre de cualquier alumno para ver su ficha completa.`
+      ].join("\n");
+    }
+
+    function sendAiQuery() {
+      const input = document.getElementById("aiQueryInput");
+      const text = input.value.trim();
+      if (!text) return;
+      const box = document.getElementById("aiChatBox");
+      box.innerHTML += `<div class="msg user">${text}</div>`;
+      const reply = generateAiAnswer(text);
+      box.innerHTML += `<div class="msg bot">${reply}</div>`;
+      input.value = "";
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function renderAll() {
+      const list = state.students;
+      document.getElementById("btnAlumnos").textContent = `Alumnos y Matrículas (${list.length})`;
+      const avgAtt = list.length ? Math.round(list.reduce((a, b) => a + b.att, 0) / list.length) : 0;
+      const paidCount = list.filter(x => x.pay === "Pagado").length;
+
+      document.getElementById("kpiAlumnos").textContent = list.length;
+      document.getElementById("kpiAsis").textContent = avgAtt + "%";
+      document.getElementById("kpiPagados").textContent = paidCount;
+      document.getElementById("kpiSesiones").textContent = state.trainings.length;
+
+      const cats = ["Sub-6", "Sub-8", "Sub-10", "Sub-12"];
+      document.getElementById("catSummary").innerHTML = cats.map(c => {
+        const count = list.filter(x => x.cat === c).length;
+        return `<span class="pill ok" style="margin-right:8px; margin-bottom:6px;">${c}: ${count} alumnos</span>`;
+      }).join("");
+
+      const q = (document.getElementById("searchInput")?.value || "").toLowerCase().trim();
+      const filtered = q
+        ? list.filter(s => s.name.toLowerCase().includes(q) || s.cat.toLowerCase().includes(q) || s.id.toLowerCase().includes(q))
+        : list;
+
+      document.getElementById("studentsTable").innerHTML = filtered.map(s => `
+        <tr>
+          <td>${s.id}</td>
+          <td><strong>${s.name}</strong></td>
+          <td>${s.cat}</td>
+          <td>${s.enrollDate || "—"}</td>
+          <td><strong>${getNextPaymentDate(s.enrollDate)}</strong></td>
+          <td>${s.guardian} · ${s.phone}</td>
+          <td><strong>${getAvgSkill(s).toFixed(1)}</strong></td>
+          <td>${s.att}%</td>
+          <td><button type="button" class="secondary" onclick="openSingleReport('${s.id}')">Ver Boletín</button></td>
+        </tr>
+      `).join("");
+
+      document.getElementById("paymentsTable").innerHTML = list.map(s => {
+        const nextPay = getNextPaymentDate(s.enrollDate);
+        const dueSoon = nextPay <= todayISO() && s.pay !== "Pagado";
+        return `
+          <tr>
+            <td><strong>${s.name}</strong></td>
+            <td>${s.cat}</td>
+            <td>${s.enrollDate || "—"}</td>
+            <td><strong>${nextPay}</strong> ${dueSoon ? `<span class="pill venc" style="margin-left:4px;">Toca cobro</span>` : ""}</td>
+            <td>${s.method}</td>
+            <td><span class="${pillClass(s.pay)}">${s.pay}</span></td>
+            <td><button type="button" onclick="togglePay('${s.id}')">Cambiar Estado</button></td>
+          </tr>
+        `;
+      }).join("");
+
+      document.getElementById("attendanceTable").innerHTML = list.map(s => `
+        <tr>
+          <td><strong>${s.name}</strong></td>
+          <td>${s.cat}</td>
+          <td><strong>${s.att}%</strong></td>
+          <td style="display:flex; gap:6px;">
+            <button type="button" class="secondary" onclick="markAtt('${s.id}', -5)">-5%</button>
+            <button type="button" class="success" onclick="markAtt('${s.id}', 5)">+5%</button>
+          </td>
+        </tr>
+      `).join("");
+
+      document.getElementById("trainingsTable").innerHTML = state.trainings.map(t => `
+        <tr>
+          <td>${t.date}</td>
+          <td>${t.cat}</td>
+          <td><strong>${t.focus}</strong></td>
+          <td>${t.mins} min</td>
+          <td>${t.notes}</td>
+        </tr>
+      `).join("");
+
+      renderReport();
+    }
+  </script>
+</body>
+</html>
